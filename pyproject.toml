@@ -149,6 +149,12 @@ typing = [
 
 [tool.uv]
 required-version = ">=0.9.0"
+# TEMPORARY: numpy>=2.4 raises the manylinux x86_64 wheel's CPU baseline to
+# x86-64-v2 (SSE4.2+), which crashes on older/embedded CPUs. Pinning below
+# 2.4 keeps that hardware working. numpy 2.3.x is supported upstream until
+# 2027-06-08 (https://endoflife.date/numpy); revisit this pin before then.
+# See docs/migration-v3.md#minimum-cpu-requirements-numpy-baseline
+constraint-dependencies = [ "numpy<2.4" ]
 environments = [
   "sys_platform == 'darwin'",
   "sys_platform == 'linux'",
